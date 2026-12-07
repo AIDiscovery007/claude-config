@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs this repo's Claude Code settings into ~/.claude.
-# settings.json is merged into ~/.claude/settings.json (one level deep, repo wins); CLAUDE.md is copied.
+# settings.json is merged into ~/.claude/settings.json (one level deep, repo wins); user-claude.md is copied to ~/.claude/CLAUDE.md (not named CLAUDE.md here, so it is not also loaded as project instructions).
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$HOME/.claude"
@@ -13,4 +13,4 @@ for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(src, "utf8"))))
   s[k] = isObj(s[k]) && isObj(v) ? { ...s[k], ...v } : v;
 fs.writeFileSync(dst, JSON.stringify(s, null, 2) + "\n");
 JS
-cp "$here/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+cp "$here/user-claude.md" "$HOME/.claude/CLAUDE.md"
