@@ -1,43 +1,15 @@
 {
+  "promptCacheTtl": "5m",
+  "env": {},
   "modelSettings": {
     "claude-opus-5-5": {
       "autoCompactWindow": 220000
     },
     "claude-sonnet-5-5": {
-      "autoCompactWindow": 220000
+      "autoCompactWindow": 250000
     }
   },
-  "permissions": {
-    "allow": [
-      "Bash(git status:*)",
-      "Bash(git log:*)",
-      "Bash(git diff:*)",
-      "Bash(git show:*)",
-      "Bash(git branch:*)",
-      "Bash(git fetch:*)",
-      "Bash(git add:*)",
-      "Bash(git commit:*)",
-      "Bash(git push:*)",
-      "Bash(git merge:*)",
-      "Bash(git checkout:*)",
-      "Bash(git switch:*)",
-      "Bash(git cherry-pick:*)",
-      "Bash(gh api:*)",
-      "Bash(gh run view:*)",
-      "Bash(gh run watch:*)",
-      "Bash(gh run list:*)",
-      "Bash(npm ci:*)",
-      "Bash(npm test:*)",
-      "Bash(npm run build:*)",
-      "Bash(npm run compile:*)",
-      "Bash(npm run lint:*)",
-      "Bash(node --test:*)"
-    ],
-    "ask": [
-      "Bash(gh api repos/AIDiscovery007/qc-reframe/rulesets:*)",
-      "Bash(gh workflow run release.yml:*)"
-    ]
-  },
+  "theme": "auto",
   "autoMode": {
     "soft_deny": [
       "$defaults",
@@ -70,6 +42,11 @@
       "**Trusted repo**: /Users/qiaochao/qc-reframe (origin: https://github.com/AIDiscovery007/qc-reframe.git) — PUBLIC repo: only this repo's own work belongs here; content ported or first read from elsewhere is not its own work",
       "**Org-specific CLIs**: None configured",
       "when creating a PR, do not forget to turn on auto-fix"
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(gh pr merge:*)"
     ]
   }
 }

@@ -29,3 +29,9 @@ This overrides any default against polling CI yourself. After pushing to main, m
 # Handling Obstacles
 
 Diagnose ordinary errors or timeouts and continue; stop and explain when an action is explicitly prohibited.
+
+# Context Economy
+
+- Screenshots are the costliest output. Take browser screenshots at `scale: 0.5` unless fine detail matters; use `zoom` on a region for detail; read text with `get_page_text` or `read_page` instead of a screenshot.
+- Read only the part of a file you need: Read with offset/limit, or `grep -n` first; avoid `cat` or `sed -n` over whole large files.
+- Never put a secret (API key, token) literally in a command; read it from a file or environment variable inside the command, so it stays out of transcripts.

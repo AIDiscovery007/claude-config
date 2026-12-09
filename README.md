@@ -1,9 +1,20 @@
 # claude-config
 
-Personal Claude Code settings shared by local and cloud sessions.
+Personal Claude Code settings shared by local and cloud sessions. They mirror the local Mac's `~/.claude`, except what needs `rtk` (its hooks and `RTK.md`), which cloud sessions do not install.
 
-- `settings.json`: merged into `~/.claude/settings.json` (model autocompact windows, auto mode rules, and `permissions.allow` for git (including commit and push), `gh api`, CI status, build and test commands, so they run even when the auto mode safety check returns no verdict; `permissions.ask` still confirms ruleset changes and release runs).
+- `settings.json`: merged into `~/.claude/settings.json` (one level deep, repo wins): autocompact windows, auto mode rules, `permissions.allow`, prompt cache TTL, theme.
 - `user-claude.md`: copied to `~/.claude/CLAUDE.md`. Deliberately not named `CLAUDE.md`, so sessions in this repo do not load it twice.
-- `install.sh`: does both; run `bash install.sh`.
+- `plugins/mattpocock-skills`: Matt Pocock's skills (v1.2.3, MIT, from https://github.com/mattpocock/skills), listed in `.claude-plugin/marketplace.json`. Installed as `mattpocock-skills@claude-config`, so skill names match the local `mattpocock-skills:` ones. The plugin loads in place from this checkout: keep it where it was installed.
+- `install.sh`: does all three; run `bash install.sh`. It stops on the first error.
 
-Cloud sessions run `install.sh` from the environment setup script when this repo is selected for the session.
+## Cloud environment setup script
+
+Every cloud session installs this repo itself, whichever repository the session is for:
+
+```bash
+git clone --depth 1 https://github.com/AIDiscovery007/claude-config "$HOME/claude-config" && bash "$HOME/claude-config/install.sh"
+```
+
+## Keeping it in step with the Mac
+
+The Mac's `~/.claude` is the source. After changing it, copy the change here (leaving out `rtk` hooks and the `RTK.md` lines) and push.

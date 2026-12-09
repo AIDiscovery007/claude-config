@@ -1,0 +1,13 @@
+{
+  "name": "claude-config",
+  "owner": { "name": "AIDiscovery007" },
+  "description": "Plugins installed by this repo's install.sh, vendored so cloud sessions get the same skills as the local machine.",
+  "plugins": [
+    {
+      "name": "mattpocock-skills",
+      "source": "./plugins/mattpocock-skills",
+      "description": "Matt Pocock's agent skills (v1.2.3, MIT), copied from https://github.com/mattpocock/skills.",
+      "category": "engineering"
+    }
+  ]
+}
