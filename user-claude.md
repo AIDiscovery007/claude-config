@@ -46,8 +46,4 @@ Diagnose ordinary errors or timeouts and continue; stop and explain when an acti
 
 - Screenshots are the costliest output. Take browser screenshots at `scale: 0.5` unless fine detail matters; use `zoom` on a region for detail; read text with `get_page_text` or `read_page` instead of a screenshot.
 - Read only the part of a file you need: Read with offset/limit, or `grep -n` first; avoid `cat` or `sed -n` over whole large files.
-- Keep shell commands plain so RTK can rewrite them: `cd dir && cmd` and pipes are fine, but a leading `VAR=$(...) &&` blocks the rewrite; set the variable inside the command that uses it, or run it as its own call.
-- Run test runners directly (`node --test …`, `npm run test`), not `npm test`, which RTK does not filter.
 - Never put a secret (API key, token) literally in a command; read it from a file or environment variable inside the command, so it stays out of transcripts.
-
-@RTK.md
